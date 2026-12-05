@@ -97,7 +97,7 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
-  # ---- Веб-інтерфейси для демонстрації (запускаються лише з --profile ui) ----
+  # ---- Веб-інтерфейси 
 
   # PostgreSQL: http://localhost:8085  (система PostgreSQL, сервер postgres, користувач/пароль library)
   adminer:

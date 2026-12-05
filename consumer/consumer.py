@@ -31,11 +31,7 @@ class InvalidMessage(ValueError):
 
 
 def normalize_timestamp(text):
-    """Будь-який ISO-8601 з часовим поясом -> '2026-09-10T08:30:00.000000Z'.
-
-    Зберігаємо час рядком, а не BSON Date: Date має точність лише до мілісекунди, а
-    рядок фіксованого формату в UTC порівнюється лексикографічно так само, як за часом.
-    """
+  
     if not re.search(r"(Z|[+-]\d{2}:?\d{2})$", text):
         raise InvalidMessage("updatedAt без часового поясу")
     try:
@@ -46,7 +42,7 @@ def normalize_timestamp(text):
 
 
 def decode_book(raw_value):
-    """Байти повідомлення -> словник із перевіреними й нормалізованими полями."""
+    
     if raw_value is None:
         raise InvalidMessage("порожнє повідомлення")
     try:
